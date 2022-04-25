@@ -121,14 +121,15 @@ status: {}
 
 `kubectl run busybox --image=busybox --restart=never --bin/sh`
 
-# Pod para depuração ao vivo de um comando por exemplo. 
-busybox há um shell básico que contém utilitários úteis. Por Exemplo nslookup, wget, nslookup. É útil 
-resolução de problema:
+**Pod para depuração ao vivo de um comando por exemplo. **
+**busybox há um shell básico que contém utilitários úteis. Por Exemplo nslookup, wget, nslookup. É útil **
+**resolução de problema:**
 
 `kubectl logs busybox`
 
 Exemplo legal: # Tem como montar um volume e difinir um numero de replicas. 
 
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -162,11 +163,11 @@ spec:
         persistentVolumeClaim:
           claimName: rwx-test-claim
 
+```
 
-
-ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. 
-ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. 
-ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. 
+**ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. **
+**ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. **
+**ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. **
 
 
 20. Se o pod travar, verifique os logs anteriores do pod
