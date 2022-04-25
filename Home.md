@@ -36,7 +36,7 @@ Lista o pod
 `kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx-pod.yaml`
 
 // cat nginx-pod.yaml
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -52,7 +52,7 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 // criar pod 
 
