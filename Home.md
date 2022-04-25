@@ -165,11 +165,11 @@ spec:
 
 ```
 
-**ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. **
+**ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. 
 
-**ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. **
+**ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. 
 
-**ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. **
+**ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. 
 
 
 20. Se o pod travar, verifique os logs anteriores do pod
