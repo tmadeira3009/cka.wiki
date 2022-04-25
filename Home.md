@@ -2,6 +2,7 @@
 1. Listar todos os namespaces no cluster
 
 `kubectl get namespaces`
+
 `kubectl get ns`
 
 2. Liste todos os pods em todos os namespaces
