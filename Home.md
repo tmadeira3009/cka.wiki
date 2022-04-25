@@ -122,8 +122,8 @@ status: {}
 `kubectl run busybox --image=busybox --restart=never --bin/sh`
 
 **Pod para depuração ao vivo de um comando por exemplo. **
-**busybox há um shell básico que contém utilitários úteis. Por Exemplo nslookup, wget, nslookup. É útil **
-**resolução de problema:**
+
+**busybox há um shell básico que contém utilitários úteis. Por Exemplo nslookup, wget, nslookup. É útil resolução de problema:**
 
 `kubectl logs busybox`
 
@@ -166,7 +166,9 @@ spec:
 ```
 
 **ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. **
+
 **ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. **
+
 **ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. **
 
 
