@@ -279,7 +279,7 @@ kubectl run multi-cont-pod --image=busbox --restart=Never --dry-run -o yaml > mu
 
 kubectl create -f multi-container.yaml
 kubectl get po multi-cont-pod
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -310,7 +310,8 @@ spec:
       mountPath: /usr/share/nginx/html
   dnsPolicy: ClusterFirst
   restartPolicy: Never
-status: {}
+status: {}```
+
 
 35. Execute em ambos os contêineres e verifique se main.txt existe e consulte o main.txt do contêiner sidecar com curl localhost
 
@@ -369,41 +370,56 @@ Design de cápsula (20%)
 `kubectl get pods -l env=prod --show-labels`
 
 43. Obtenha os pods com rótulo env
-kubectl gst pods -L env
+
+`kubectl gst pods -L env`
 
 44. Obtenha os pods com rótulos env=dev e env=prod
-kubectl get pods -l 'env in (dev,prod)'
+
+`kubectl get pods -l 'env in (dev,prod)'`
 
 45. Obtenha os pods com rótulos env=dev e env=prod e produza os rótulos também
-kubectl get pods -l 'env in (dev,prod)' --show-labels
+
+`kubectl get pods -l 'env in (dev,prod)' --show-labels`
 
 46. ​​Altere o rótulo de um dos pods para env=uat e liste todos os pods para verificar
-kubectl label pod/nginx-dev3 env=uat --overwrite 
-kubectl get pods --show-labels
+
+`kubectl label pod/nginx-dev3 env=uat --overwrite `
+
+`kubectl get pods --show-labels`
 
 47. Remova os rótulos dos pods que criamos agora e verifique se todos os rótulos foram removidos
-kubectl label pod nginx-dev{1..3} env- 
-kubectl label pod nginx-prod{1..2} env-
-kubectl get po --show-labels
+
+`kubectl label pod nginx-dev{1..3} env- `
+
+`kubectl label pod nginx-prod{1..2} env-`
+
+`kubectl get po --show-labels`
 
 48. Vamos adicionar o rótulo app=nginx para todos os pods e verificar
-kubectl label pod nginx-dev{1..3} app=nginx 
-kubectl label pod nginx-prod{1..2} app=nginx
-kubectl get po --show-labels
+
+`kubectl label pod nginx-dev{1..3} app=nginx `
+
+`kubectl label pod nginx-prod{1..2} app=nginx`
+
+`kubectl get po --show-labels`
 
 49. Obtenha todos os nós com rótulos (se estiver usando o minikube, você obterá apenas o nó mestre)
-kubectl get nodes --show-labels
 
+`kubectl get nodes --show-labels`
 
 50. Rotule o nó (minikube se você estiver usando) nodeName=nginxnode
-kubectl label node minikube nodeName = nginxnode
+
+`kubectl label node minikube nodeName = nginxnode`
 
 51. Crie um pod que será implantado neste nó com o rótulo nodeName=nginxnode
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > pod.yaml
-// adicione o nodeSelector como abaixo e crie o pod 
-kubectl create -f pod.yaml
 
-apiVersion: v1
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > pod.yaml`
+
+// adicione o nodeSelector como abaixo e crie o pod 
+
+`kubectl create -f pod.yaml`
+
+```apiVersion: v1
 kind: Pod
 metadata:
   creationTimestamp: null
@@ -419,41 +435,53 @@ spec:
     resources: {}
   dnsPolicy: ClusterFirst
   restartPolicy: Never
-status: {}
+status: {}```
 
 
 52. Verifique se o pod está agendado com o seletor de nó
-kubectl describe po nginx | grep Node-Selectors
+
+`kubectl describe po nginx | grep Node-Selectors`
 
 53. Verifique se o pod nginx que acabamos de criar tem esse rótulo
-kubectl descreve po nginx | grep labels
+
+`kubectl describe po nginx | grep labels`
 
 54. Anote os pods com name=webapp
-kubectl annotate pod nginx-dev{1..3} name=webapp 
-kubectl annotate pod nginx-prod{1..2} name=webapp
+
+`kubectl annotate pod nginx-dev{1..3} name=webapp `
+
+`kubectl annotate pod nginx-prod{1..2} name=webapp`
 
 55. Verifique os pods que foram anotados corretamente
-kubectl describe po nginx-dev{1..3} | grep -i annotations
-kubectl describe po nginx-prod{1..2} | grep -i annotations
+
+`kubectl describe po nginx-dev{1..3} | grep -i annotations`
+
+`kubectl describe po nginx-prod{1..2} | grep -i annotations`
 
 
 56. Remova as anotações nos pods e verifique
 
-kubectl annotate pod nginx-dev{1..3} name-
-kubectl annotate pod nginx-prod{1..2} name-
-kubectl describe po nginx-dev{1..3} | grep -i annotations
-kubectl describe po nginx-prod{1..2} | grep -i annotations
+`kubectl annotate pod nginx-dev{1..3} name-`
 
+`kubectl annotate pod nginx-prod{1..2} name-`
+
+`kubectl describe po nginx-dev{1..3} | grep -i annotations`
+
+`kubectl describe po nginx-prod{1..2} | grep -i annotations`
 
 57. Remova todos os pods que criamos até agora
-kubectl delete po --all
+
+`kubectl delete po --all`
 
 
 58. Crie uma implantação chamada webapp com imagem nginx com 5 réplicas
-kubectl create deploy webapp --image=nginx --dry-run -o yaml > webapp.yaml
-// altere as réplicas para 5 no yaml e crie 
-kubectl create -f webapp.yaml
 
+kubectl create deploy webapp --image=nginx --dry-run -o yaml > webapp.yaml
+
+// altere as réplicas para 5 no yaml e crie 
+
+kubectl create -f webapp.yaml
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -478,44 +506,64 @@ spec:
         name: nginx
         resources: {}
 status: {}
-
-
+```
 59. Obtenha a implantação que você acabou de criar com rótulos
-kubectl get deploy webapp --show-labels
+
+`kubectl get deploy webapp --show-labels`
 
 60. Gere o arquivo yaml da implantação que você acabou de criar
-kubectl get deploy webapp -o yaml
+
+`kubectl get deploy webapp -o yaml`
 
 61. Obtenha os pods desta implantação
+
 // obtém o rótulo da implantação 
-kubectl get deploy --show-labels
+
+`kubectl get deploy --show-labels`
+
 // obtém os pods com esse rótulo 
-kubectl get pods -l app=webapp
+
+`kubectl get pods -l app=webapp`
 
 62. Dimensione a implantação de 5 réplicas para 20 réplicas e verifique
-kubectl scale deploy webapp --replicas=20
-kubectl get po -l app = webapp
+
+`kubectl scale deploy webapp --replicas=20`
+
+`kubectl get po -l app = webapp`
 
 63. Obtenha o status de implementação da implantação
-status de lançamento do kubectl implantar webapp
+
+`kubectl rollout status deploy webapp`
 
 64. Obtenha o conjunto de réplicas criado com esta implantação
-kubectl get rs -l app=webapp
+
+`kubectl get rs -l app=webapp`
 
 65. Obtenha o yaml do replicaset e pods desta implantação
-kubectl get rs -l app=webapp -o yaml 
-kubectl get po -l app=webapp -o yaml
+
+`kubectl get rs -l app=webapp -o yaml `
+
+`kubectl get po -l app=webapp -o yaml`
 
 66. Exclua a implantação que você acabou de criar e observe que todos os pods também estão sendo excluídos
-kubectl delete deploy webapp
-kubectl get po -l app = webapp -w
+
+`kubectl delete deploy webapp`
+
+`kubectl get po -l app=webapp -w`
 
 67. Crie uma implantação do webapp com a imagem nginx:1.17.1 com a porta do contêiner 80 e verifique a versão da imagem
-kubectl create deploy webapp --image=nginx:1.17.1 --dry-run -o yaml > webapp.yaml
+
+`kubectl create deploy webapp --image=nginx:1.17.1 --dry-run -o yaml > webapp.yaml`
+
 // adicione a seção da porta e crie a implantação 
-kubectl create -f webapp.yaml
+
+`kubectl create -f webapp.yaml`
+
 // verifica 
-kubectl describe deploy webapp | Imagem grep
+
+`kubectl describe deploy webapp | grep Imagem `
+
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -542,109 +590,146 @@ spec:
         - containerPort: 80
         resources: {}
 status: {}
-
+````
 
 68. Atualize a implantação com a imagem versão 1.17.4 e verifique
-kubectl set image deploy/webapp nginx=nginx:1.17.4
-kubectl describe deploy webapp | grep Image
 
-69. Verifique o histórico de lançamentos e certifique-se de que está tudo ok após a atualização
+`kubectl set image deploy/webapp nginx=nginx:1.17.4`
 
-kubectl rollout history deploy webapp
-kubectl get deploy webapp --show-labels
-kubectl get rs -l app=webapp
-kubectl get po -l app=webapp
+`kubectl describe deploy webapp | grep Image`
+
+69. Verifique o histórico de Deploy e certifique-se de que está tudo ok após a atualização
+
+`kubectl rollout history deploy webapp`
+
+`kubectl get deploy webapp --show-labels`
+
+`kubectl get rs -l app=webapp`  rs = Replicaset
+
+`kubectl get po -l app=webapp`
 
 70. Desfaça a implantação para a versão anterior 1.17.1 e verifique se a imagem tem a versão anterior
-kubectl rollout undo deploy webapp
-kubectl describe deploy webapp | grep Image
+
+`kubectl rollout undo deploy webapp`
+
+`kubectl describe deploy webapp | grep Image`
 
 
 71. Atualize a implantação com a imagem versão 1.16.1 e verifique a imagem e também o histórico de implantação
-kubectl set image deploy/webapp nginx=nginx:1.16.1
-kubectl descreve o deploy da webapp | Imagem grep
-kubectl rollout history deploy webapp
+
+`kubectl set image deploy/webapp nginx=nginx:1.16.1`
+
+`kubectl descreve o deploy da webapp | Imagem grep`
+
+`kubectl rollout history deploy webapp`
 
 
 72. Atualize a implantação para a Imagem 1.17.1 e verifique se está tudo ok
-kubectl set image deploy/webapp nginx=nginx:1.16.1
-kubectl describe deploy webapp | grep Image
-kubectl rollout history deploy webapp
+
+`kubectl set image deploy/webapp nginx=nginx:1.16.1`
+
+`kubectl describe deploy webapp | grep Image`
+
+`kubectl rollout history deploy webapp`
 
 
 73. Atualize a implantação com a imagem errada versão 1.100 e verifique se há algo errado com a implantação
-kubectl set image deploy/webapp nginx=nginx:1.100
-kubectl rollout status deploy webapp (still pending state)
-kubectl get pods (ImagePullErr)
 
+`kubectl set image deploy/webapp nginx=nginx:1.100`
 
+`kubectl rollout status deploy webapp (still pending state)`
+
+`kubectl get pods (ImagePullErr)`
 
 74. Desfaça a implantação com a versão anterior e verifique se está tudo bem
-kubectl rollout undo deploy webapp
-kubectl rollout status deploy webapp
-kubectl get pods
+
+`kubectl rollout undo deploy webapp`
+
+`kubectl rollout status deploy webapp`
+
+`kubectl get pods`
 
 75. Verifique o histórico da revisão específica dessa implantação
-kubectl rollout history deploy webapp --revision=7
 
-
+`kubectl rollout history deploy webapp --revision=7`
 
 76. Pausar o lançamento da implantação
-kubectl rollout pause deploy webapp
 
+`kubectl rollout pause deploy webapp`
 
 77. Atualize a implantação com a versão da imagem mais recente e verifique o histórico e verifique se nada está acontecendo
-kubectl set image deploy/webapp nginx=nginx:latest
-kubectl rollout history deploy webapp (sem nova revisão)
+
+`kubectl set image deploy/webapp nginx=nginx:latest`
+
+`kubectl rollout history deploy webapp` (sem nova revisão)
 
 78. Retome a distribuição da implantação
-kubectl rollout resume deploy webapp
+
+`kubectl rollout resume deploy webapp`
 
 79. Verifique o histórico de lançamentos e verifique se tem a nova versão
-kubectl rollout history deploy webapp
-kubectl rollout history deploy webapp --revision=9
+
+`kubectl rollout history deploy webapp`
+
+`kubectl rollout history deploy webapp --revision=9`
 
 80. Aplique o escalonamento automático a esta implantação com no mínimo 10 e no máximo 20 réplicas e CPU de destino de 85% e 
 verifique se o hpa foi criado e as réplicas foram aumentadas para 10 de 1
-kubectl autoscale deploy webapp --min=10 --max=20 --cpu-percent=85
-kubectl obter hpa
-kubectl get pod -l app=webapp
+
+`kubectl autoscale deploy webapp --min=10 --max=20 --cpu-percent=85`
+
+`kubectl get hpa`
+
+`kubectl get pod -l app=webapp`
 
 81. Limpe o cluster excluindo a implantação e o hpa que você acabou de criar
-kubectl delete deploy webapp
-kubectl delete hpa webapp
+
+`kubectl delete deploy webapp`
+
+`kubectl delete hpa webapp`
 
 82. Crie um trabalho com um nó de imagem que imprime a versão do nó e também verifica se há um pod criado para este trabalho
-kubectl create job nodeversion --image=node -- node -v
-kubectl get job -w
-kubectl get pod
+
+`kubectl create job nodeversion --image=node -- node -v`
+
+`kubectl get job -w`
+
+`kubectl get pod`
 
 83. Obtenha os logs do trabalho recém-criado
-kubectl logs <nome do pod> // criado a partir do trabalho
 
-84. Emita o arquivo yaml para o trabalho com a imagem busybox que echo "Olá, sou do trabalho"
-kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Olá, sou do trabalho"
+`kubectl logs <nome do pod> // criado a partir do trabalho`
+
+84. criar um arquivo yaml para o trabalho com a imagem busybox que echo "Olá, sou do trabalho"
+
+`kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Olá, sou do trabalho"`
 
 85. Copie o arquivo YAML acima para o arquivo hello-job.yaml e crie o trabalho
-kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Olá, sou do trabalho" > hello-job.yaml
-kubectl create -f hello-job.yaml
+
+`kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Olá, sou do trabalho" > hello-job.yaml`
+
+`kubectl create -f hello-job.yaml`
 
 86. Verifique se o trabalho e o pod associado foram criados e verifique os logs também
-kubectl get job
-kubectl get po
-kubectl logs hello-job-*
+
+`kubectl get job`
+`kubectl get po`
+`kubectl logs hello-job-*`
 
 
 87. Exclua o trabalho que acabamos de criar
-kubectl delete job hello-job
+
+`kubectl delete job hello-job`
 
 88. Crie o mesmo trabalho e execute-o 10 vezes uma após nó 
 
-kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Hello I am from job" > hello-job.yaml
+`kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Hello I am from job" > hello-job.yaml`
+
 // edit o yaml e adcione  completions: 10
-kubectl create -f hello-job.yaml
 
+`kubectl create -f hello-job.yaml`
 
+```
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -664,23 +749,23 @@ spec:
         name: hello-job
         resources: {}
       restartPolicy: Never
-status: {}
+status: {} ```
 
+89. Observe o trabalho que é executado 10 vezes e verifique se 10 pods foram criados e exclua-os após a conclusão
 
-
-
-
-89. Observe o trabalho que é executado 10 vezes um por um e verifique se 10 pods foram criados e exclua-os após a conclusão
-kubectl get job -w
-kubectl get po
-kubectl delete job hello-job
+`kubectl get job -w`
+`kubectl get po`
+`kubectl delete job hello-job`
 
 90. Crie o mesmo trabalho e execute-o 10 vezes em paralelo
-kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "Olá, sou do trabalho" > hello-job.yaml
-// edite o arquivo yaml para adicionar paralelismo: 10 
-kubectl create -f hello-job.yaml
 
-apiVersion: batch/v1
+`kubectl create job hello-job --image=busybox --dry-run -o yaml -- echo "e ai mané " > hello-job.yaml`
+
+// edite o arquivo yaml para adicionar paralelismo: 10 
+
+`kubectl create -f hello-job.yaml`
+
+```apiVersion: batch/v1
 kind: Job
 metadata:
   creationTimestamp: null
@@ -700,52 +785,55 @@ spec:
         resources: {}
       restartPolicy: Never
 status: {}
-
-
-
+```
 
 91. Observe o trabalho que é executado 10 vezes paralelamente e verifique se 10 pods foram criados e exclua-os após a conclusão
-kubectl get job -w
-kubectl get po
-kubectl delete job hello-job
 
-
-
+`kubectl get job -w`
+`kubectl get po`
+`kubectl delete job hello-job`
 
 92. Crie um Cronjob com uma imagem do busybox que imprima a data e a mensagem de saudação do cluster do kubernetes a cada minuto
-kubectl create cronjob date-job --image=busybox --schedule="*/1 * * * *" -- bin/sh -c "date; echo Hello from kubernetes cluster"
 
+`kubectl create cronjob date-job --image=busybox --schedule="*/1 * * * *" -- bin/sh -c "date; echo Hello from kubernetes cluster"`
 
 93. Gere o arquivo YAML do cronjob acima
-kubectl get cj date-job -o yaml
+
+`kubectl get cj date-job -o yaml`
 
 
 94. Verifique se o CronJob está criando um trabalho e pods separados para cada minuto para executar e verificar os logs do pod
-kubectl get job
-kubectl get po
-kubectl logs date-job-<jobid>-<pod>
 
+`kubectl get job`
 
+`kubectl get po`
+
+`kubectl logs date-job-<jobid>-<pod>`
 
 95. Exclua o CronJob e verifique se todos os trabalhos e pods associados também foram excluídos.
-kubectl delete cj date-job
+
+`kubectl delete cj date-job`
+
 // verifica pods e jobs 
-kubectl get po 
-kubectl get job
 
+`kubectl get po `
 
+`kubectl get job`
+
+_________________________________________________________________________________________________________
 Persistência do Estado (8%)
-Pratique perguntas com base nesses conceitos
-Entender PersistentVolumeClaims para armazenamento
-
 
 96. Listar Volumes Persistentes no cluster
-kubectl obter pv
-
-97. Crie um hostPath PersistentVolume chamado task-pv-volume com armazenamento 10Gi, modos de acesso ReadWriteOnce, manual storageClassName e volume em /mnt/data e verifique
-kubectl create -f task-pv-volume.yaml
 kubectl get pv
 
+97. Crie um hostPath PersistentVolume chamado task-pv-volume com armazenamento 10Gi, modos de acesso ReadWriteOnce, manual storageClassName 
+e volume em /mnt/data e verifique
+
+`kubectl create -f task-pv-volume.yaml`
+
+`kubectl get pv`
+
+```
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -760,66 +848,79 @@ spec:
     - ReadWriteOnce
   hostPath:
     path: "/mnt/data"
-
-
+```
 
 98. Crie um PersistentVolumeClaim de pelo menos 3Gi de armazenamento e modo de acesso ReadWriteOnce e verifique se o status está vinculado
-kubectl create -f task-pv-claim.yaml
-kubectl get pvc
 
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: task-pv-claim
-spec:
-  storageClassName: manual
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 3Gi
+`kubectl create -f task-pv-claim.yaml`
 
+`kubectl get pvc`
 
-
+`apiVersion: v1`
+`kind: PersistentVolumeClaim`
+`metadata:`
+  `name: task-pv-claim`
+`spec:`
+  `storageClassName: manual`
+  `accessModes:`
+    `- ReadWriteOnce`
+  `resources:`
+    `requests:`
+      `storage: 3Gi`
 
 99. Excluir volume persistente e PersistentVolumeClaim que acabamos de criar
-kubectl delete pvc task-pv-claim 
-kubectl delete pv task-pv-volume
+
+`kubectl delete pvc task-pv-claim `
+
+`kubectl delete pv task-pv-volume`
 
 
 100. Crie um Pod com uma imagem Redis e configure um volume que dure a vida útil do Pod
 // emptyDir é o volume que dura a vida do pod
-kubectl create -f redis-storage.yaml
 
-101. Execute no pod acima e crie um arquivo chamado file.txt com o texto 'Isso é chamado de arquivo' 
+`kubectl create -f redis-storage.yaml`
+
+101. Execute no pod acima e crie um arquivo chamado file.txt com o texto 'teste de arquivo' 
 no caminho /data/redis e abra outra guia e execute novamente com o mesmo pod e verifique se o arquivo existe no mesmo caminho.
+
 // primeiro terminal 
-kubectl exec -it redis-storage /bin/sh 
-cd /data/redis 
-echo 'Isso é um arquivo' > file.txt
+
+`kubectl exec -it redis-storage /bin/sh `
+
+`cd /data/redis `
+
+`echo 'Isso é um arquivo' > file.txt`
+
 //abre outra aba 
-kubectl exec -it redis-storage /bin/sh 
-cat /data/redis/file.txt
 
+`kubectl exec -it redis-storage /bin/sh `
 
+`cat /data/redis/file.txt`
 
 102. Exclua o pod acima e crie novamente a partir do mesmo arquivo yaml e verifique se não há file.txt no caminho /data/redis
-kubectl delete pod redis
-kubectl create -f redis-storage.yaml 
-kubectl exec -it redis-storage /bin/sh 
-cat /data/redis/file.txt // arquivo não existe
 
+`kubectl delete pod redis`
 
+`kubectl create -f redis-storage.yaml `
+
+`kubectl exec -it redis-storage /bin/sh `
+
+`cat /data/redis/file.txt // arquivo não existe`
 
 103. Crie PersistentVolume chamado task-pv-volume com armazenamento 10Gi, modos de acesso ReadWriteOnce, manual storageClassName e volume em /mnt/data e Crie um PersistentVolumeClaim de pelo menos 3Gi de armazenamento e modo de acesso ReadWriteOnce e verifique se o status é Bound
-kubectl create -f task-pv-volume.yaml 
-kubectl create -f task-pv-claim.yaml
-kubectl get pv 
-kubectl get pvc
+
+`kubectl create -f task-pv-volume.yaml `
+
+`kubectl create -f task-pv-claim.yaml`
+
+`kubectl get pv `
+
+`kubectl get pvc`
 
 104. Crie um pod nginx com containerPort 80 e com um PersistentVolumeClaim task-pv-claime tenha um caminho de "/usr/share/nginx/html"
-kubectl create -f task-pv-pod.yaml
 
+`kubectl create -f task-pv-pod.yaml`
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -838,9 +939,8 @@ spec:
       volumeMounts:
         - mountPath: "/usr/share/nginx/html"
           name: task-pv-storage
-
-
-
+```
+_________________________________________________________________________________________
 Configuração (18%)
 Pratique perguntas com base nesses conceitos
 Compreender os ConfigMaps
@@ -851,47 +951,60 @@ Compreender as contas de serviço
 
 
 105. Liste todos os configmaps no cluster
-kubectl get cm 
-     ou 
-kubectl get configmap
+
+`kubectl get cm `
+     
+`kubectl get configmap`
 
 106. Crie um configmap chamado myconfigmap com valor literal appname=myapp
-kubectl create cm myconfigmap --from-literal=appname=myapp
+
+`kubectl create cm myconfigmap --from-literal=appname=myapp`
 
 107. Verifique se o configmap que acabamos de criar tem esses dados
-kubectl get cm -o yaml
-       ou
-kubectl describe cm
+
+`kubectl get cm -o yaml`
+      
+`kubectl describe cm`
 
 
 108. exclua o configmap myconfigmap que acabamos de criar
-kubectl delete cm myconfigmap
+
+`kubectl delete cm myconfigmap`
 
 
 109. Crie um arquivo chamado config.txt com dois valores key1=value1 e key2=value2 e verifique o arquivo
+
+```
 cat >> config.txt << EOF
 key1=value1
 key2=value2
 EOF
 cat config.txt
+```
 
 
 110. Crie um configmap chamado keyvalcfgmap e leia os dados do arquivo config.txt e verifique se o configmap foi criado corretamente
 
-kubectl create cm keyvalcfgmap --from-file=config.txt
-kubectl get cm keyvalcfgmap -o yaml
+`kubectl create cm keyvalcfgmap --from-file=config.txt`
+
+`kubectl get cm keyvalcfgmap -o yaml`
 
 111. Crie um pod nginx e carregue os valores de ambiente do configmap keyvalcfgmap e exec acima no pod e verifique as variáveis ​​de ambiente e exclua o pod
+
 // primeiro execute este comando para salvar o pod yml 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx-pod.yml
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx-pod.yml`
 
 // edite o yml para o arquivo abaixo e crie 
-kubectl create -f nginx-pod.yml
+
+`kubectl create -f nginx-pod.yml`
 
 // verifica 
-kubectl exec -it nginx -- env
-kubectl delete po nginx
 
+`kubectl exec -it nginx -- env`
+
+`kubectl delete po nginx`
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -910,28 +1023,36 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
+```
 
 112. Crie um arquivo env file.env com var1=val1 e crie um configmap envcfgmap deste arquivo env e verifique o configmap
 
-echo var1=val1 > file.env
-cat file.env
-kubectl create cm envcfgmap --from-env-file=file.env
-kubectl get cm envcfgmap -o yaml --export
+`echo var1=val1 > file.env`
+
+`cat file.env`
+
+`kubectl create cm envcfgmap --from-env-file=file.env`
+
+`kubectl get cm envcfgmap -o yaml --export`
 
 
 113. Crie um pod nginx e carregue os valores de ambiente do configmap envcfgmap e exec acima no pod e verifique as variáveis ​​de ambiente e exclua o pod
+
 // primeiro execute este comando para salvar o pod yml 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx-pod.yml
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx-pod.yml`
 
 // edite o yml para o arquivo abaixo e crie 
-kubectl create -f nginx-pod.yml
+
+`kubectl create -f nginx-pod.yml`
 
 // verifica 
-kubectl exec -it nginx -- env
-kubectl delete po nginx
+
+`kubectl exec -it nginx -- env`
+`kubectl delete po nginx`
 
 nginx-pod.yaml
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -953,22 +1074,31 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
+```
 114. Crie um configmap chamado cfgvolume com valores var1=val1, var2=val2 e crie um pod nginx com volume nginx-volume que lê os dados deste configmap cfgvolume e 
 coloque-o no caminho /etc/cfg
+
 // primeiro cria um configmap cfgvolume 
+
 kubectl create cm cfgvolume --from-literal=var1=val1 --from-literal=var2=val2
+
 // verifica o configmap 
+
 kubectl describe cm cfgvolume
+
 // cria o mapa de configuração 
+
 kubectl create -f nginx-volume.yml
+
 // exec no pod 
+
 kubectl exec -it nginx -- /bin/sh
+
 // verifica o caminho 
+
 cd /etc/cfg 
 ls
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -991,23 +1121,26 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
-
-
+```
 
 115. Crie um pod chamado secbusybox com a imagem busybox que executa o comando sleep 3600 e garante que todos os Containers no Pod, todos os processos sejam
  executados com ID de usuário 1000 e com ID de grupo 2000 e verifiquem.
+
 // cria arquivo yml com execução a seco 
 
-kubectl run secbusybox --image=busybox --restart=Nunca --dry-run -o yaml -- /bin/sh -c "sleep 3600;" > busybox.yml
+`kubectl run secbusybox --image=busybox --restart=Nunca --dry-run -o yaml -- /bin/sh -c "sleep 3600;" > busybox.yml`
+
 // edite o pod como abaixo e crie 
-kubectl create -f busybox.yml
+
+`kubectl create -f busybox.yml`
+
 // verifica 
-kubectl exec -it secbusybox -- sh 
+
+`kubectl exec -it secbusybox -- sh `
+
 id // mostrará o id e o grupo
 
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1030,18 +1163,25 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
+```
 
 116. Crie o mesmo pod acima desta vez, defina o securityContext para o contêiner e verifique se o securityContext do contêiner substitui o securityContext
 no nível do pod.
-
 // create yml file with dry-run
-kubectl run secbusybox --image=busybox --restart=Never --dry-run -o yaml -- /bin/sh -c "sleep 3600;" > busybox.yml
+
+`kubectl run secbusybox --image=busybox --restart=Never --dry-run -o yaml -- /bin/sh -c "sleep 3600;" > busybox.yml`
+
 // edit the pod like below and create
-kubectl create -f busybox.yml
+
+`kubectl create -f busybox.yml`
+
 // verify
-kubectl exec -it secbusybox -- sh
+
+`kubectl exec -it secbusybox -- sh`
+
 id // you can see container securityContext overides the Pod level
 
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1065,24 +1205,31 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 117. Crie um pod com uma imagem nginx e configure o pod com recursos NET_ADMINe SYS_TIME verifique os recursos
 
 // cria o arquivo yaml
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
 
 // edite conforme abaixo e crie pod 
-kubectl create -f nginx.yml
+
+`kubectl create -f nginx.yml`
 
 // executa e verifica 
-kubectl exec -it nginx -- sh 
-cd /proc/1 
-cat status
+
+`kubectl exec -it nginx -- sh `
+
+`cd /proc/1 `
+
+`cat status`
+
 // você deve ver esses valores 
 CapPrm: 00000000aa0435fb 
 CapEff: 00000000aa0435fb
 
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1101,15 +1248,17 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
+```
 
 118. Crie um Pod nginx e especifique uma solicitação de memória e um limite de memória de 100 Mi e 200 Mi, respectivamente.
 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
-kubectl create -f nginx.yml
-kubectl top pod
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
 
+`kubectl create -f nginx.yml`
+
+`kubectl top pod`
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1129,17 +1278,20 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
+```
 
 119. Crie um Pod nginx e especifique uma solicitação de CPU e um limite de CPU de 0,5 e 1, respectivamente.
-// cria um arquivo 
-yml kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
-// adiciona a seção de recursos e cria 
-kubectl create -f nginx.yml
-// verifica 
-kubectl top pod
+// cria um arquivo ymal 
 
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
+
+// adiciona a seção de recursos e cria 
+
+`kubectl create -f nginx.yml`
+
+// verifica 
+`kubectl top pod`
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1159,18 +1311,23 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
+```
 
 120. Crie um Pod nginx e especifique a CPU, as solicitações de memória e os limites juntos e verifique.
+
 // cria um arquivo yml 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
+
 // adiciona a seção de recursos e cria 
-kubectl create -f nginx.yml
+
+`kubectl create -f nginx.yml`
+
 // verifica 
-kubectl top pod
 
+`kubectl top pod`
 
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1192,18 +1349,24 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
+```
 
 
+121. Crie um Pod nginx e especifique uma solicitação de memória e um limite de memória de 100 Gi e 200 Gi, respectivamente, que é muito grande para os nós e verifique se o pod falha ao iniciar devido à memória insuficiente
 
-121. Crie um Pod nginx e especifique uma solicitação de memória e um limite de memória de 100 Gi e 200 Gi, respectivamente, que é muito grande para os nós
-e verifique se o pod falha ao iniciar devido à memória insuficiente
 // cria um arquivo yml 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
-// adiciona a seção de recursos e cria 
-kubectl create -f nginx.yml
-// verifica 
-o kubectl describe po nginx // você pode ver o estado pendente
 
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
+
+// adiciona a seção de recursos e cria 
+
+`kubectl create -f nginx.yml`
+
+// verifica 
+
+`kubectl describe po nginx` // você pode ver o estado pendente
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1226,6 +1389,7 @@ spec:
   restartPolicy: Never
 status: {}
 
+```
 
 122. Crie um secret mysecret com os valores user=myuser e password=mypassword
 kubectl create secret generic my-secret --from-literal=username=user --from-literal=password=mypassword
