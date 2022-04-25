@@ -73,6 +73,7 @@ status: {}
 11. Exclua o pod que você acabou de criar
 
 `kubectl delete po nginx`
+
 `kubectl delete -f nginx-pod.yaml`
 
 12. Exclua o pod que você acabou de criar (exclusão forçada)
@@ -86,17 +87,21 @@ status: {}
 14. Altere a versão da imagem para 1.15-alpine para o pod que você acabou de criar e verifique se a versão da imagem está atualizada
 
 `kubectl set image pod/nginx nginx=nginx:1.15-alpine`
+
 `kubectl discrebe po nginx`
 
 // de outra forma ele abrirá o editor vi e mudará a versão 
 
 `kubeclt edit po nginx`
+
 `kubectl discribe po nginx`
 
 15. Altere a versão da imagem de volta para 1.17.1 para o pod que você acabou de atualizar e observe as alterações
 
 `kubectl set image pod/nginx nginx=nginx:1.17.1 `
+
 `kubectl describe po nginx `
+
 `kubectl get po nginx -w` # flag "w" serve pra assistir o processo. 
 
 16. Verifique a versão da imagem sem o comando describe, carrega informações do Json
@@ -165,11 +170,11 @@ spec:
 
 ```
 
-**ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. 
+* ReadWriteOnce: O volume pode ser montado como leitura/gravação por um único nó. 
 
-**ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. 
+* ReadOnlyMany: O volume pode ser montado somente leitura por muitos nós. 
 
-**ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. 
+* ReadWriteMany: O volume pode ser montado como leitura/gravação por muitos nós. 
 
 
 20. Se o pod travar, verifique os logs anteriores do pod
@@ -211,7 +216,9 @@ spec:
 // Lista o pod com detalhes diferentes 
 
 `kubectl get po nginx --v=7 `
+
 `kubectl get po nginx --v=8 `
+
 `kubectl get po nginx --v=9`
 
 
@@ -1395,24 +1402,32 @@ status: {}
 ```
 
 122. Crie um secret mysecret com os valores user=myuser e password=mypassword
-kubectl create secret generic my-secret --from-literal=username=user --from-literal=password=mypassword
+
+`kubectl create secret generic my-secret --from-literal=username=user --from-literal=password=mypassword`
 
 123. Liste os segredos em todos os namespaces
-kubectl get secret --all-namespaces
 
+`kubectl get secret --all-namespaces`
 
 124. Emita o yaml do segredo criado acima
-kubectl get secret my-secret -o yaml
+
+`kubectl get secret my-secret -o yaml`
 
 
 125. Crie um pod nginx que leia o nome de usuário como a variável de ambiente
-// cria um arquivo yml 
-kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
-// adiciona a seção env abaixo e cria 
-kubectl create -f nginx.yml
-//verifica 
-kubectl exec -it nginx -- env
 
+// cria um arquivo yml 
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
+
+// adiciona a seção env abaixo e cria 
+
+`kubectl create -f nginx.yml`
+
+//verifica 
+
+kubectl exec -it nginx -- env
+````
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1434,16 +1449,23 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 126. Crie um pod nginx que carregue o segredo como variáveis ​​de ambiente
-// cria um arquivo 
-yml kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml
-// adiciona a seção env abaixo e cria 
-kubectl create -f nginx.yml
-//verifica 
-kubectl exec -it nginx -- env
 
+// cria um arquivo yml 
+
+`kubectl run nginx --image=nginx --restart=Never --dry-run -o yaml > nginx.yml`
+
+// adiciona a seção env abaixo e cria 
+
+`kubectl create -f nginx.yml`
+
+//verifica 
+
+k`ubectl exec -it nginx -- env`
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1463,26 +1485,32 @@ spec:
   restartPolicy: Never
 status: {}
 
-
-
+```
 127. Liste todas as contas de serviço no namespace padrão
-kubectl get sa
+
+`kubectl get sa`
 
 128. Liste todas as contas de serviço em todos os namespaces
-kubectl get sa --all-namespaces
+
+`kubectl get sa --all-namespaces`
 
 129. Crie uma conta de serviço chamada admin
-kubectl create sa admin
+
+`kubectl create sa admin`
 
 130. Gere o arquivo YAML para a conta de serviço que acabamos de criar
-kubectl get sa admin -o yaml
+
+`kubectl get sa admin -o yaml`
 
 131. Crie um pod busybox que execute este comando sleep 3600 com o administrador da conta de serviço e verifique:
 
-kubectl run busybox --image=busybox --restart=Never --dry-run -o yaml -- /bin/sh -c "sleep 3600" > busybox.yml
-kubectl create -f busybox.yml
-kubectl describe po busybox
+`kubectl run busybox --image=busybox --restart=Never --dry-run -o yaml -- /bin/sh -c "sleep 3600" > busybox.yml`
 
+`kubectl create -f busybox.yml`
+
+`kubectl describe po busybox`
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1503,7 +1531,7 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 Observabilidade (18%)
 Pratique perguntas com base nesses conceitos
@@ -1512,15 +1540,26 @@ Entenda a geração de registros de contêiner
 Entenda como monitorar aplicativos no kubernetes
 Entender a depuração no Kubernetes
 
+[Artigo e Referência ](https://medium.com/@AADota/kubernetes-liveness-and-readiness-probes-difference-1b659c369e17)
+
+[Artigo de Referências ](https://rodrigomelgar.medium.com/liveness-rediness-f6344e12acfa)
+
 
 132. Crie um pod nginx com containerPort 80 e ele só deve receber trafego somente ele verifica o endpoint/na porta 80 e verifica e exclui o pod.
-kubectl run nginx --image=nginx --restart=Nunca --port=80 --dry-run -o yaml > nginx-pod.yaml
+
+`kubectl run nginx --image=nginx --restart=Nunca --port=80 --dry-run -o yaml > nginx-pod.yaml`
+
 // adiciona a seção readinessProbe e cria 
-kubectl create -f nginx-pod.yaml
+
+`kubectl create -f nginx-pod.yaml`
+
 // verifica 
-kubectl describe pod nginx | grep -i readiness
+
+`kubectl describe pod nginx | grep -i readiness`
+
 kubectl delete po nginx
 
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1542,23 +1581,23 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 133. Crie um pod nginx com containerPort 80 e ele deve verificar o pod em execução no endpoint / healthz na porta 80 e verificar e excluir o pod.
 
-kubectl run nginx --image=nginx --restart=Never --port=80 --dry-run -o yaml > nginx-pod.yaml
+`kubectl run nginx --image=nginx --restart=Never --port=80 --dry-run -o yaml > nginx-pod.yaml`
 
 // adiciona a seção livenessProbe e cria 
 
-kubectl create -f nginx-pod.yaml
+`kubectl create -f nginx-pod.yaml`
 
 // verifica 
 
-kubectl describe pod nginx | grep -i readiness
+`kubectl describe pod nginx | grep -i readiness`
 
-kubectl delete po nginx
+`kubectl delete po nginx`
 
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1580,19 +1619,24 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 
 134. Crie um pod nginx com containerPort 80 e ele deve verificar o pod rodando no endpoint /healthz na porta 80 e ele só deve receber tráfego
  somente ele verifica o endpoint /na porta 80. verifique o pod.
 
-kubectl run nginx --image=nginx --restart=never --port=80 --dry-run -o yaml > nginx-pod.yaml
+`kubectl run nginx --image=nginx --restart=never --port=80 --dry-run -o yaml > nginx-pod.yaml`
+
 // adicione a seção livenessProbe e preparação e crie 
-kubectl create -f nginx-pod.yaml
+
+`kubectl create -f nginx-pod.yaml`
+
 // verify
-kubectl describe pod nginx | grep -i readiness
-kubectl describe pod nginx | grep -i liveness
 
+`kubectl describe pod nginx | grep -i readiness`
 
+`kubectl describe pod nginx | grep -i liveness`
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1618,71 +1662,102 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
+```
 135. Verifique quais são as opções que podemos configurar com as readiness and liveness probes
-kubectl explain Pod.spec.containers.livenessProbe
-kubectl explain Pod.spec.containers.readinessProbe
 
+`kubectl explain Pod.spec.containers.livenessProbe`
+
+`kubectl explain Pod.spec.containers.readinessProbe`
 
 
 136. Crie o pod nginx com as sondagens de atividade e prontidão acima para que ele espere 20 segundos antes de verificar as sondagens 
 de atividade e prontidão e verifique a cada 25 segundos.
-kubectl create -f nginx-pod.yaml
+
+`kubectl create -f nginx-pod.yaml`
 
 
 137. Crie um pod busybox com este comando “echo I am from busybox pod; dormir 3600;” e verifique os logs.
-kubectl run busybox --image=busybox --restart=Never -- /bin/sh -c "echo I am from busybox pod; sleep 3600;"
-kubectl logs busybox
 
+`kubectl run busybox --image=busybox --restart=Never -- /bin/sh -c "echo I am from busybox pod; sleep 3600;"`
 
+`kubectl logs busybox`
 
 138. copie os logs do pod acima para o arquivo busybox-logs.txt e verifique
-kubectl logs busybox > busybox-logs.txt
-cat busybox-logs.txt
+
+`kubectl logs busybox > busybox-logs.txt`
+
+`cat busybox-logs.txt`
 
 139. Liste todos os eventos ordenados por timestamp e coloque-os em file.log e verifique
-kubectl get events --sort-by=.metadata.creationTimestamp
+
+`kubectl get events --sort-by=.metadata.creationTimestamp`
+
 // colocando-os em file.log 
-kubectl get events --sort-by=.metadata.creationTimestamp > file.log
+
+`kubectl get events --sort-by=.metadata.creationTimestamp > file.log`
+
 cat arquivo.log
 
 
 140. Crie um pod com uma imagem alpine que execute este comando ”enquanto true; do echo 'Oi, eu sou de alpino'; dormir 5; done” e verifique e siga os logs do pod.
 // cria o pod 
-kubectl run hello --image=alpine --restart=Never -- /bin/sh -c "enquanto true; faz eco 'Olá, eu sou da Alpine'; sleep 5;done"
+
+`kubectl run hello --image=alpine --restart=Never -- /bin/sh -c "enquanto true; faz eco 'Olá, eu sou da Alpine'; sleep 5;done"`
+
 // verifica e segue os logs 
 kubectl logs --follow hello
 
-141. Crie o pod com este kubectl create -f https://gist.githubusercontent.com/bbachi/212168375b39e36e2e2984c097167b00/raw/1fd63509c3ae3a3d3da844640fb4cca744543c1c/not-running.yml. O pod não está no estado de execução. Depure-o.
+141. Crie o pod com este kubectl create -f https://gist.githubusercontent.com/bbachi/212168375b39e36e2e2984c097167b00/raw/1fd63509c3ae3a3d3da844640fb4cca744543c1c/not-running.yml.
+O pod não está no estado de execução. Depure-o.
 // cria o pod 
-kubectl create -f https://gist.githubusercontent.com/bbachi/212168375b39e36e2e2984c097167b00/raw/1fd63509c3ae3a3d3da844640fb4cca744543c1c/not-running.yml
+
+`kubectl create -f https://gist.githubusercontent.com/bbachi/212168375b39e36e2e2984c097167b00/raw/1fd63509c3ae3a3d3da844640fb4cca744543c1c/not-running.yml`
+
 // obtém o pod 
-kubectl get pod not-running
-kubectl describe po not-running
+
+`kubectl get pod not-running`
+
+`kubectl describe po not-running`
+
 // claramente diz ImagePullBackOff algo errado com image 
-kubectl edit pod not-running // it will open vim editor
-                     or
-kubectl set image pod/not-running not-running=nginx
 
-142. Este yaml a seguir cria 4 namespaces e 4 pods. Um dos pods em um dos namespaces não está no estado de execução. Depure e corrija. https://gist.githubusercontent.com/bbachi/1f001f10337234d46806929d12245397/raw/84b7295fb077f15de979fec5b3f7a13fc69c6d83/problem-pod.yaml.
-kubectl create -f https://gist.githubusercontent.com/bbachi/1f001f10337234d46806929d12245397/raw/84b7295fb077f15de979fec5b3f7a13fc69c6d83/problem-pod.yaml
+`kubectl edit pod not-running `// abrindo com editor
+                     ou
+`kubectl set image pod/not-running not-running=nginx` //sem abrir o editor 
+
+142. Este yaml a seguir cria 4 namespaces e 4 pods. Um dos pods em um dos namespaces não está no estado de execução. Depure e corrija. 
+https://gist.githubusercontent.com/bbachi/1f001f10337234d46806929d12245397/raw/84b7295fb077f15de979fec5b3f7a13fc69c6d83
+
+`kubectl create -f https://gist.githubusercontent.com/bbachi/1f001f10337234d46806929d12245397/raw/84b7295fb077f15de979fec5b3f7a13fc69c6d83`
+
 // get all the pods in all namespaces
-kubectl get po --all-namespaces
-// find out which pod is not running
-kubectl get po -n namespace2
-// update the image
-kubectl set image pod/pod2 pod2=nginx -n namespace2
-// verify again
-kubectl get po -n namespace2
 
+`kubectl get po --all-namespaces`
+
+// find out which pod is not running
+
+`kubectl get po -n namespace2`
+
+// update the image
+
+`kubectl set image pod/pod2 pod2=nginx -n namespace2`
+
+// verify again
+
+`kubectl get po -n namespace2`
 
 143. Obtenha a memória e o uso da CPU de todos os pods e descubra os 3 principais pods que têm o maior uso e coloque-os no arquivo cpu-usage.txt
 // get the top 3 hungry pods
-kubectl top pod --all-namespaces | sort --reverse --key 3 --numeric | head -3
+
+`kubectl top pod --all-namespaces | sort --reverse --key 3 --numeric | head -3`
+
 // putting into file
-kubectl top pod --all-namespaces | sort --reverse --key 3 --numeric | head -3 > cpu-usage.txt
+
+`kubectl top pod --all-namespaces | sort --reverse --key 3 --numeric | head -3 > cpu-usage.txt`
+
 // verify
-cat cpu-usage.txt
+
+`cat cpu-usage.txt`
 
 
 Serviços e Redes (13%)
@@ -1691,13 +1766,15 @@ Entenda os serviços
 Demonstrar uma compreensão básica de NetworkPolicies
 
 
-
 144. Crie um pod nginx com um arquivo yaml com o rótulo my-nginx e exponha a porta 80
 
-kubectl run nginx --image=nginx --restart=Never --port=80 --dry-run -o yaml > nginx.yaml
-// edit the label app: my-nginx and create the pod
-kubectl create -f nginx.yaml
+**kubectl run nginx --image=nginx --restart=Never --port=80 --dry-run -o yaml > nginx.yaml**
 
+// edit the label app: my-nginx and create the pod
+
+**kubectl create -f nginx.yaml**
+
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -1715,14 +1792,14 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Never
 status: {}
-
-
+```
 
 145. Crie o serviço para este pod nginx com o aplicativo seletor de pod: my-nginx
 // cria o serviço abaixo 
-kubectl create -f nginx-svc.yaml
 
+**kubectl create -f nginx-svc.yaml**
 
+```
 apiVersion: v1
 kind: Service
 metadata:
@@ -1734,43 +1811,49 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 9376
-
+```
 
 nginx-svc.yaml
 
 146. Descubra o rótulo do pod e verifique se o serviço tem o mesmo rótulo
 // obtém o pod com rótulos 
-kubectl get po nginx --show-labels
-// obtém o serviço e verifica a coluna seletora 
-kubectl get svc my-service -o wide
 
+`kubectl get po nginx --show-labels`
+
+// obtém o serviço e verifica a coluna seletora 
+
+`kubectl get svc my-service -o wide`
 
 147. Exclua o serviço e crie o serviço com o comando kubectl expor e verifique o rótulo
 // exclui o serviço 
-kubectl delete svc my-service
-// cria o serviço novamente 
-kubectl expor po nginx --port=80 --target-port=9376
-// verifica o rótulo 
-kubectl get svc -l app=my-nginx
+`kubectl delete svc my-service`
 
+// cria o serviço novamente 
+
+`kubectl expor po nginx --port=80 --target-port=9376`
+// verifica o rótulo 
+
+`kubectl get svc -l app=my-nginx`
 
 148. Exclua o serviço e crie o serviço novamente com o tipo NodePort
 // exclui o serviço 
-kubectl delete svc nginx
+`kubectl delete svc nginx`
+
 // cria o serviço com o comando 
-kubectl expose po nginx --port=80 --type=NodePort
 
-
+`kubectl expose po nginx --port=80 --type=NodePort`
 
 149. Crie o pod temporário do busybox e acesse o serviço. Verifique se o serviço deve retornar a página nginx index.html.
 // obtém o clusterIP deste comando 
-kubectl get svc nginx -o wide
+
+`kubectl get svc nginx -o wide`
 
 // cria busybox temporário para verificar o nodeport 
-kubectl run busybox --image=busybox --restart=Never -it --rm -- wget -o- <Cluster IP>:80
+
+`kubectl run busybox --image=busybox --restart=Never -it --rm -- wget -o- <Cluster IP>:80`
 
 150. Crie uma NetworkPolicy que negue todo o tráfego de entrada
-
+```
 apiVersion: networking.k8s.io/v1 
 Kind: NetworkPolicy 
 metadata: 
@@ -1779,3 +1862,4 @@ spec:
   podSelector: {} 
   policyTypes: 
   - Ingress
+```
