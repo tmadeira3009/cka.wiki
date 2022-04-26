@@ -278,17 +278,18 @@ cápsula de vários contêineres
 cat file.log
 
 
-34. Crie um Pod com o container principal busybox e que execute este “while true; do echo 'Olá, sou do container principal' >> /var/log/index.html; dormir 5; done” 
-e com contêiner sidecar com imagem nginx que expõe na porta 80. Use o volume emptyDir e monte este volume no caminho /var/log para busybox e 
-no caminho /usr/share/nginx/html para contêiner nginx. Verifique se ambos os contêineres estão em execução.
+34. Crie um Pod com o container principal busybox e que execute este “while true; do echo 'Olá, sou do container principal' >> /var/log/index.html; dormir 5; done” e com contêiner sidecar com imagem nginx que expõe na porta 80. Use o volume emptyDir e monte este volume no caminho /var/log para busybox e no caminho /usr/share/nginx/html para contêiner nginx. Verifique se ambos os contêineres estão em execução.
 
 // cria um arquivo yaml inicial com este 
 kubectl run multi-cont-pod --image=busbox --restart=Never --dry-run -o yaml > multi-container.yaml
 
 // edite o yml como abaixo e crie-o 
 
-kubectl create -f multi-container.yaml
-kubectl get po multi-cont-pod
+`kubectl create -f multi-container.yaml`
+
+`kubectl get po multi-cont-pod`
+
+
 ```
 apiVersion: v1
 kind: Pod
@@ -320,8 +321,8 @@ spec:
       mountPath: /usr/share/nginx/html
   dnsPolicy: ClusterFirst
   restartPolicy: Never
-status: {}```
-
+status: {}
+```
 
 35. Execute em ambos os contêineres e verifique se main.txt existe e consulte o main.txt do contêiner sidecar com curl localhost
 
@@ -329,21 +330,24 @@ status: {}```
 
 `kubectl exec -it multi-cont-pod -c main-container -- sh` 
 
-cat /var/log/main.txt
+`cat /var/log/main.txt`
 
 // exec no container sidecar 
 
 `kubectl exec -it multi-cont-pod -c sidecar-container -- sh `
+
 `cat /usr/share/nginx/html/index.html`
 
 // instala o curl e obtém a página padrão 
 
 `kubectl exec -it multi-cont-pod -c sidecar-container -- sh `
 
-# apt-get update && apt-get install -y curl 
-# curl localhost
+`apt-get update && apt-get install -y curl `
+
+`curl localhost`
 
 ___________________________________________________________________________________________________________
+
 Design de cápsula (20%)
 
 36. Obtenha os pods com informações do rótulo
