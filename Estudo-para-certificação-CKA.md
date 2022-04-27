@@ -1,5 +1,3 @@
-<!-- toc -->
-
 # Storage 10%
 * Understand storage classes, persistent volumes
 * Understand volume mode, access modes and reclaim policies for volumes
@@ -37,6 +35,9 @@
 * Know how to use Ingress controllers and Ingress resources
 * Know how to configure and use CoreDNS
 * Choose an appropriate container network interface plugin
+
+# Artigos
+  [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
 
 
 1. Listar todos os namespaces no cluster
