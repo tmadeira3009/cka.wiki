@@ -1,8 +1,4 @@
-
-
-
-
-[[_TOC_]]
+<!-- toc -->
 
 # Storage 10%
 * Understand storage classes, persistent volumes
