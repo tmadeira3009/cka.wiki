@@ -40,6 +40,10 @@
   [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
 
 
+
+
+# Exemplos de Comandos
+
 1. Listar todos os namespaces no cluster
 
 `kubectl get namespaces`
