@@ -879,6 +879,18 @@ status: {}
 
 `kubectl get job`
 
+
+Destativa uma chonjob. 
+
+# acesse o projecto com a cron 
+
+`oc get cronjobs `
+
+
+`oc patch cronjobs <nome_cronjob> -p "{\"spec\" : {\"suspend\" : true }}"`
+
+
+
 _________________________________________________________________________________________________________
 Persistência do Estado (8%)
 
