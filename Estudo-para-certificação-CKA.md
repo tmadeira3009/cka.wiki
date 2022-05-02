@@ -67,6 +67,7 @@ Que é responsável por agendar aplicativos oucontêineres em Nodes. É também 
 11. Controller Manager
 É o componente do master que roda os controladores. Pensando pela lógica, cada controle tem um processo diferente, mas para reduzir a complexidade, eles são compilados em um único binário e rodam em um único processo.
 é um daemon que incorpora os loops de controle principais enviados com o Kubernetes. Em aplicações de robótica e automação, um loop de controle é um loop sem terminação que regula o estado do sistema. No Kubernetes, um controlador é um loop de controle que observa o estado compartilhado do cluster por meio do apiserver e faz alterações tentando mover o estado atual para o estado desejado. Exemplos de controladores que acompanham o Kubernetes hoje são o controlador de replicação, o controlador de endpoints, o controlador de namespace e o controlador de contas de serviço.
+
 11a. Node-Controller  
 O Node Controller é responsável por inicializar um nó obtendo informações sobre os nós em execução no cluster do provedor de nuvem. O Node Controller executa as seguintes funções:
 
@@ -74,6 +75,7 @@ O Node Controller é responsável por inicializar um nó obtendo informações s
 * Inicialize um node com detalhes de instância específicos da nuvem, por exemplo, tipo e tamanho.
 * Obtenha os endereços de rede e o nome do host do node.
 * No caso de um node não responder, verifique a nuvem para ver se o node foi excluído da nuvem. Se o node foi excluído da nuvem, exclua o objeto Node do Kubernetes
+
 
 11b. Replication-Controller 
 Garante que um número especificado de réplicas de pod esteja em execução a qualquer momento. Em outras palavras, um ReplicationController garante que um pod ou um conjunto homogêneo de pods esteja sempre ativo e disponível.
