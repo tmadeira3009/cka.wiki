@@ -39,6 +39,7 @@
 # Artigos
   [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
 
+# Conceitos
 
 ![Kubernetes](https://miro.medium.com/max/1400/1*plS1oQojl42T3WzC8vkY8A.png)
 
