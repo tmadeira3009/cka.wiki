@@ -135,6 +135,18 @@ spec:
 EOF
 ```
 
+
+#Tipos de serviço no Kubernets
+
+O tipo padrão é ClusterIP. Para expor um serviço em um endereço IP externo, você precisa criar um ServiceType diferente de ClusterIP.
+
+Tipos de serviço disponíveis:
+
+**ClusterIP** : expõe o serviço em um IP interno do cluster. Este é o ServiceType padrão.
+**NodePort** : Expõe o serviço no IP de cada nó em uma porta estática (o NodePort). Um Serviço ClusterIP, para o qual o Serviço NodePort roteia, é criado automaticamente. Você poderá entrar em contato com o Serviço NodePort, de fora do cluster, solicitando NodeIP: NodePort.
+**LoadBalance**r : expõe o serviço externamente usando o balanceador de carga de um provedor de nuvem. Os serviços NodePort e ClusterIP, para os quais o balanceador de carga externo roteia, são criados automaticamente.
+**ExternalName** : Mapeia o serviço para o conteúdo do campo externalName (por exemplo, foo.bar.example.com), retornando um registro CNAME.
+
 # Listar todas as datas de expiração do certificado TLS do OCP:
 
 ```
