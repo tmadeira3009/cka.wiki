@@ -38,6 +38,7 @@
 
 # Artigos
   [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
+
   [Statefulset X Deployment](https://www.magalix.com/blog/kubernetes-statefulsets-101-state-of-the-pods)
 
 # Conceitos
