@@ -159,7 +159,14 @@ $ echo -e "NAMESPACE\tNAME\tEXPIRY" && oc get secrets -A -o go-template='{{range
 **Retorno pode demorar, pois são muitos certificados.**
 
 
-# Exemplos de Comandos
+# Comanda Mais usadados:
+
+[Comando mais usasdos. ](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
+
+
+
+
+### Meu comandandos do dia-a-dia. 
 
 1. Listar todos os namespaces no cluster
 
