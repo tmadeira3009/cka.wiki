@@ -1177,6 +1177,13 @@ EOF
 cat config.txt
 ```
 
+ativar e desatibar cronjob 
+
+oc get cronjobs | grep False | cut -d' ' -f 1 | xargs kubectl patch cronjobs -p '{"spec" : {"suspend" : true }}'
+
+Troce o true por false e casa de ativação 
+
+
 
 110. Crie um configmap chamado keyvalcfgmap e leia os dados do arquivo config.txt e verifique se o configmap foi criado corretamente
 
