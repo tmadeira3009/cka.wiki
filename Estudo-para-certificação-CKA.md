@@ -1,3 +1,29 @@
+# NOTAS 
+
+oc get mcp
+ 1016  oc get nodes
+ 1018  oc get machineconfig
+ 1019  oc adm top nodes
+ 1020  oc project openshift-loggin
+ 1029  oc adm top nodes
+ 1030  oc get pod -A | grep v-ocpinfrad
+ 1031  oc get pod -A
+ 1032  oc get pod -A -o wide | grep v-ocpinfradht
+ 1033  oc project graylog
+ 1034  oc get all
+ 1035  oc get pod/graylog-elasticsearch-data-0 -o yaml
+ 1036  oc get pod/graylog-elasticsearch-data-0 -o wide
+ 1037  oc get nodes
+ 1038  oc describe node v-ocpcomputerdht09
+ 1041  oc delete projects -o name | grep debug
+ 1042  oc get projects -o name | grep debug
+ 1043  oc get projects -o name | grep debug | xargs oc delete
+ 1044  oc delete projects -o name | grep debug
+ 1045  oc get  projects -o name | grep debug
+ 1046  oc adm top nodes
+
+_______________________________________________________________________________________________________
+
 # Storage 10%
 * Understand storage classes, persistent volumes
 * Understand volume mode, access modes and reclaim policies for volumes
