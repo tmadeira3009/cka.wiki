@@ -1,5 +1,7 @@
 # NOTAS 
 
+ oc get clusteroperators
+
  oc get mcp
 
  1016  oc get nodes
