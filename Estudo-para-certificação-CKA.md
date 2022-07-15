@@ -74,7 +74,7 @@ alias kga='k get pod --all-namespaces'
 
 alias kgaa='kubectl get all --show-labels'
 
-# Como verificar a saúde de um cluster openshift;
+# Como verificar a saúde de um Cluster Openshift;
 
 Liste o nome, o status e a função de todos os nós no cluster:
 ```
@@ -88,6 +88,15 @@ Resuma o uso de CPU e memória para um nó específico:
 ```
 oc adm top node <nome do node>
 ```
+Verificar a saúde de todos operators do cluster:
+```
+oc get co
+```
+Verificar os detalhes do nodes e eventos:
+```
+oc describe node <node do node>
+```
+
 Verificar status do kubelet no nós:
 Como será executado nos nodes do ocp:
 ```
