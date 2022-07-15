@@ -129,7 +129,9 @@ Verificar status dos (PVs):
 $ oc get pv
 ```
 Mostra todos os pods com erros no cluster de todos namespaces:
+
 Exemplo:
+
 **CrashLoopBackOff  ErrImagePull  Error**
 ```
 oc get pods --all-namespaces|egrep -v 'Running | Completed'
@@ -139,6 +141,39 @@ uma contagem alta de reinicialização pode indicar problemas subjacentes. No ex
 ```
 oc get pods --all-namespaces --field-selector=status.phase=Running -o json | jq '.items[]|select(any( .status.containerStatuses[]; .restartCount > 3))|.metadata.name'
 ```
+Verificando a saúde no etcd:
+
+[ **Link de referência ** ](https://docs.openshift.com/container-platform/4.9/backup_and_restore/control_plane_backup_and_restore/replacing-unhealthy-etcd-member.html).
+
+Verifique o status da condição de EtcdMembersAvailablestatus usando o seguinte comando:
+```
+oc get etcd -o=jsonpath='{range .items[0].status.conditions[?(@.type=="EtcdMembersAvailable")]}{.message}{"\n"}'
+```
+
+Verificar status API service:
+
+
+Verificando a conectividade de rede para um endpoint:
+
+```
+oc get podnetworkconnectivitycheck -n openshift-network-diagnostics
+```
+
+Verificar se existem csr pendentes de aprovação. ( Possuimos um rotina que aprovar automaticamente os certificados)
+```
+oc get csr
+```
+
+Verifique se os aplicativos não estão usando referências obsoletas da API do Kubernetes. O MTC avisará você sobre 
+quaisquer recursos usando referências obsoletas da API do Kubernetes.
+
+[ **Link de referência** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
+
+
+
+
+
+
 
 
 
