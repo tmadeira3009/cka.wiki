@@ -269,14 +269,13 @@ $ echo -e "NAMESPACE\tNAME\tEXPIRY" && oc get secrets -A -o go-template='{{range
 **Retorno pode demorar, pois são muitos certificados.**
 
 
-# Comanda Mais usadados:
+# Comandos mais usados:
 
-[Comando mais usasdos. ](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
-
-
+[Comando mais usados. ](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 
 
-### Meu comandandos do dia-a-dia. 
+
+### Meus comadandos do dia-a-dia. ( Se for openshift substitua kubectl por oc )
 
 1. Listar todos os namespaces no cluster
 
