@@ -106,7 +106,7 @@ oc get pods --all-namespaces --field-selector=status.phase=Running -o json | jq 
 ```
 Verificando a saúde no etcd:
 
-[ **Link de referência ** ](https://docs.openshift.com/container-platform/4.9/backup_and_restore/control_plane_backup_and_restore/replacing-unhealthy-etcd-member.html).
+[ **Link de referência** ](https://docs.openshift.com/container-platform/4.9/backup_and_restore/control_plane_backup_and_restore/replacing-unhealthy-etcd-member.html).
 
 Verifique o status da condição de EtcdMembersAvailablestatus usando o seguinte comando:
 ```
@@ -130,7 +130,7 @@ oc get csr
 Verifique se os aplicativos não estão usando referências obsoletas da API do Kubernetes. O MTC avisará você sobre 
 quaisquer recursos usando referências obsoletas da API do Kubernetes.
 
-[ **Link de referência ** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
+[ **Link de referência** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
 
 
 
