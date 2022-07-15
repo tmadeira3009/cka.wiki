@@ -36,43 +36,6 @@
 * Know how to configure and use CoreDNS
 * Choose an appropriate container network interface plugin
 
-# Alias
-
-alias k='kubectl'
-
-alias kc='k config view --minify | grep name'
-
-alias kdp='kubectl describe pod'
-
-alias krh='kubectl run --help | more'
-
-alias ugh='kubectl get --help | more'
-
-alias c='clear'
-
-alias kd='kubectl describe pod'
-
-alias ke='kubectl explain'
-
-alias kf='kubectl create -f'
-
-alias kg='kubectl get pods --show-labels'
-
-alias kr='kubectl replace -f'
-
-alias kh='kubectl --help | more'
-
-alias krh='kubectl run --help | more'
-
-alias ks='kubectl get namespaces'
-
-alias l='ls -lrt'
-
-alias ll='vi ls -rt | tail -1'
-
-alias kga='k get pod --all-namespaces'
-
-alias kgaa='kubectl get all --show-labels'
 
 # Como verificar a saúde de um Cluster Openshift;
 
@@ -167,7 +130,7 @@ oc get csr
 Verifique se os aplicativos não estão usando referências obsoletas da API do Kubernetes. O MTC avisará você sobre 
 quaisquer recursos usando referências obsoletas da API do Kubernetes.
 
-[ **Link de referência** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
+[ **Link de referência ** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
 
 
 
@@ -2199,3 +2162,41 @@ spec:
   policyTypes: 
   - Ingress
 ```
+
+# Alias
+
+alias k='kubectl'
+
+alias kc='k config view --minify | grep name'
+
+alias kdp='kubectl describe pod'
+
+alias krh='kubectl run --help | more'
+
+alias ugh='kubectl get --help | more'
+
+alias c='clear'
+
+alias kd='kubectl describe pod'
+
+alias ke='kubectl explain'
+
+alias kf='kubectl create -f'
+
+alias kg='kubectl get pods --show-labels'
+
+alias kr='kubectl replace -f'
+
+alias kh='kubectl --help | more'
+
+alias krh='kubectl run --help | more'
+
+alias ks='kubectl get namespaces'
+
+alias l='ls -lrt'
+
+alias ll='vi ls -rt | tail -1'
+
+alias kga='k get pod --all-namespaces'
+
+alias kgaa='kubectl get all --show-labels'
