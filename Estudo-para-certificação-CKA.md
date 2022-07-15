@@ -1,51 +1,3 @@
-# NOTAS 
-
- oc get clusteroperators
-
- oc get mcp
-
- 1016  oc get nodes
-
- 1018  oc get machineconfig
-
- 1019  oc adm top nodes
-
- 1020  oc project openshift-loggin
-
- 1029  oc adm top nodes
-
- 1030  oc get pod -A | grep v-ocpinfrad
-
- 1031  oc get pod -A
-
- 1032  oc get pod -A -o wide | grep v-ocpinfradht
-
- 1033  oc project graylog
-
- 1034  oc get all
-
- 1035  oc get pod/graylog-elasticsearch-data-0 -o yaml
-
- 1036  oc get pod/graylog-elasticsearch-data-0 -o wide
-
- 1037  oc get nodes
-
- 1038  oc describe node v-ocpcomputerdht09
-
- 1041  oc delete projects -o name | grep debug
-
- 1042  oc get projects -o name | grep debug
-
- 1043  oc get projects -o name | grep debug | xargs oc delete
-
- 1044  oc delete projects -o name | grep debug
-
- 1045  oc get  projects -o name | grep debug
-
- 1046  oc adm top nodes
-
-_______________________________________________________________________________________________________
-
 # Storage 10%
 * Understand storage classes, persistent volumes
 * Understand volume mode, access modes and reclaim policies for volumes
@@ -122,6 +74,47 @@ alias kga='k get pod --all-namespaces'
 
 alias kgaa='kubectl get all --show-labels'
 
+# Como verificar a saúde de um cluster openshift;
+
+Liste o nome, o status e a função de todos os nós no cluster:
+```
+oc get nodes
+```
+Resuma o uso de CPU e memória para cada nó no cluster:
+```
+oc adm top nodes
+```
+Resuma o uso de CPU e memória para um nó específico:
+```
+oc adm top node <nome do node>
+```
+Verificar status do kubelet no nós:
+Como será executado nos nodes do ocp:
+```
+systemctl is-active kubelet
+systemctl status kubelet
+```
+Consulte kubelet journaldlogs de unidade de nós de cluster do OpenShift Container Platform. 
+As consultas de exemplo a seguir controlam apenas os nós do plano:
+```
+oc adm node-logs --role=master -u kubelet
+```
+Colete logs de subdiretórios específicos /var/log/em nós de cluster.
+
+* Recupere uma lista de logs contidos em um /var/log/subdiretório. 
+O exemplo a seguir lista os arquivos em /var/log/openshift-apiserver/todos os nós do plano de controle:
+```
+$ oc adm node-logs --role=master --path=openshift-apiserver
+```
+* Inspecione um log específico em um /var/log/subdiretório. 
+O exemplo a seguir gera o /var/log/openshift-apiserver/audit.logconteúdo de todos os nós do plano de controle:
+```
+$ oc adm node-logs --role=master --path=openshift-apiserver/audit.log
+```
+* Se a API não estiver funcional, revise os logs em cada nó usando SSH. As caudas de exemplo a seguir /var/log/openshift-apiserver/audit.log:
+```
+$ ssh core@<master-node>.<cluster_name>.<base_domain> sudo tail -f /var/log/openshift-apiserver/audit.log
+```
 # Artigos
   [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
 
