@@ -124,6 +124,28 @@ $ oc adm node-logs --role=master --path=openshift-apiserver/audit.log
 ```
 $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo tail -f /var/log/openshift-apiserver/audit.log
 ```
+Verificar status dos (PVs):
+```
+$ oc get pv
+```
+Mostra todos os pods com erros no cluster de todos namespaces:
+Exemplo:
+**CrashLoopBackOff  ErrImagePull  Error**
+```
+oc get pods --all-namespaces|egrep -v 'Running | Completed'
+```
+Verifique se há pods com uma contagem de reinicialização alta. Mesmo se estiverem em um estado **Running**, 
+uma contagem alta de reinicialização pode indicar problemas subjacentes. No exemplo abaixo lista namespaces com pods que reiniciaram mais de 3 vezes:
+```
+oc get pods --all-namespaces --field-selector=status.phase=Running -o json | jq '.items[]|select(any( .status.containerStatuses[]; .restartCount > 3))|.metadata.name'
+```
+
+
+
+
+
+
+
 # Artigos
   [Affinity - Taints - Tolerations](https://blog.lsantos.dev/kubernetes-affinity-taints-tolerations/)
 
