@@ -101,7 +101,7 @@ Verificar status do kubelet no nós:
 Como será executado nos nodes do ocp:
 ```
 systemctl is-active kubelet
-systemctl status kubelet
+systemctl status kubelet.service
 ```
 Consulte kubelet journaldlogs de unidade de nós de cluster do OpenShift Container Platform. 
 As consultas de exemplo a seguir controlam apenas os nós do plano:
