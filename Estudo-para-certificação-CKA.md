@@ -38,9 +38,9 @@
 
 # Documentação autorizada na hora da prova.
 
-https://kubernetes.io/docs/,
-https://github.com/kubernetes/,
-https://kubernetes.io/blog/
+1. https://kubernetes.io/docs/,
+2. https://github.com/kubernetes/,
+3. https://kubernetes.io/blog/
 
 
 # Como verificar a saúde de um Cluster Openshift;
