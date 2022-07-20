@@ -36,6 +36,12 @@
 * Know how to configure and use CoreDNS
 * Choose an appropriate container network interface plugin
 
+# Documentação autorizada na hora da prova.
+
+https://kubernetes.io/docs/,
+https://github.com/kubernetes/,
+https://kubernetes.io/blog/
+
 
 # Como verificar a saúde de um Cluster Openshift;
 
