@@ -36,6 +36,11 @@
 * Know how to configure and use CoreDNS
 * Choose an appropriate container network interface plugin
 
+# Ferramentas para administração;
+
+* [KubeLinter](https://github.com/stackrox/kube-linter)
+
+
 # Documentação autorizada na hora da prova.
 
 1. https://kubernetes.io/docs/,
