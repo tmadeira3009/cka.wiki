@@ -38,8 +38,9 @@
 
 # Ferramentas para administração;
 
-* [KubeLinter](https://github.com/stackrox/kube-linter)
-
+* [ktop](https://github.com/vladimirvivien/ktop)
+* [Kube-Linter](https://github.com/stackrox/kube-linter)
+* [Popeye](https://github.com/derailed/popeye)
 
 # Documentação autorizada na hora da prova.
 
