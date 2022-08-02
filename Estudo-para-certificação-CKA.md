@@ -173,10 +173,7 @@ quaisquer recursos usando referências obsoletas da API do Kubernetes.
 [ **Link de referência** ](https://docs.openshift.com/container-platform/4.7/migrating_from_ocp_3_to_4/troubleshooting-3-4.html#migration-gvk-incompatibility_migrating-3-4)
 
 
-
-
-
-#ETCD - Comandos (Opcional)
+# ETCD - Comandos 
 
 (Opcional) Informações adicionais sobre o utilitário
 
