@@ -176,6 +176,59 @@ quaisquer recursos usando referências obsoletas da API do Kubernetes.
 
 
 
+#ETCD - Comandos (Opcional)
+
+(Opcional) Informações adicionais sobre o utilitário
+
+ETCDCTL ETCDCTL é a ferramenta CLI usada para interagir com o ETCD.
+
+O ETCDCTL pode interagir com o ETCD Server usando 2 versões de API - Versão 2 e Versão 3. Por padrão, está configurado para usar a Versão 2. Cada versão possui conjuntos de comandos diferentes.
+
+Por exemplo, o ETCDCTL versão 2 oferece suporte aos seguintes comandos:
+```
+etcdctl backup
+etcdctl cluster-health
+etcdctl mk
+etcdctl mkdir
+etcdctl set
+```
+
+Considerando que os comandos são diferentes na versão 3
+
+```
+etcdctl snapshot save 
+etcdctl endpoint health
+etcdctl get
+etcdctl put
+```
+
+
+Para definir a versão correta da API, defina o comando ETCDCTL_API da variável de ambiente
+
+```
+export ETCDCTL_API=3
+```
+
+
+Quando a versão da API não está definida, supõe-se que esteja definida para a versão 2. E os comandos da versão 3 listados acima não funcionam. Quando a versão da API é definida para a versão 3, os comandos da versão 2 listados acima não funcionam.
+
+
+
+Além disso, você também deve especificar o caminho para os arquivos de certificado para que o ETCDCTL possa se autenticar no ETCD API Server. Os arquivos de certificado estão disponíveis no etcd-master no caminho a seguir. Discutimos mais sobre certificados na seção de segurança deste curso. Portanto, não se preocupe se isso parecer complexo:
+
+```
+--cacert /etc/kubernetes/pki/etcd/ca.crt     
+--cert /etc/kubernetes/pki/etcd/server.crt     
+--key /etc/kubernetes/pki/etcd/server.key
+```
+
+Portanto, para que os comandos que mostrei  anteriormente funciona, você deve especificar a versão da API ETCDCTL e o caminho para os arquivos de certificado. Abaixo segue o formulário final:
+
+```
+kubectl exec etcd-master -n kube-system -- sh -c "ETCDCTL_API=3 etcdctl get / --prefix --keys-only --limit=10 --cacert /etc/kubernetes/pki/etcd/ca.crt --cert /etc/kubernetes/pki/etcd/server.crt  --key /etc/kubernetes/pki/etcd/server.key"
+
+```
+
 
 
 
