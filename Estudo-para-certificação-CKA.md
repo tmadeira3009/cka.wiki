@@ -363,6 +363,8 @@ $ echo -e "NAMESPACE\tNAME\tEXPIRY" && oc get secrets -A -o go-template='{{range
 
 
 
+
+
 ### Meus comadandos do dia-a-dia. ( Se for openshift substitua kubectl por oc )
 
 1. Listar todos os namespaces no cluster
@@ -2252,6 +2254,11 @@ spec:
   policyTypes: 
   - Ingress
 ```
+151. colocar node em "manutenção".
+
+ oc adm drain node-1 --ignore-daemonsets --delete-local-data --force --grace-period=0
+
+
 
 # Alias
 
