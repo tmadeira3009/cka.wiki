@@ -2254,10 +2254,12 @@ spec:
   policyTypes: 
   - Ingress
 ```
+
 151. colocar node em "manutenção".
 
- oc adm drain node-1 --ignore-daemonsets --delete-local-data --force --grace-period=0
-
+```
+oc adm drain node-1 --ignore-daemonsets --delete-local-data --force --grace-period=0
+```
 
 
 # Alias
