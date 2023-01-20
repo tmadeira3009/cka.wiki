@@ -2299,3 +2299,27 @@ alias ll='vi ls -rt | tail -1'
 alias kga='k get pod --all-namespaces'
 
 alias kgaa='kubectl get all --show-labels'
+
+
+_________________________________________________________________________________________________
+Via UI
+	Profile > Security > Security-domain > add
+	Nome "simple" - cacheType=default
+		> View > Authentication > add > 
+			Code = Database
+			Flag = Required
+		> ModuleOptions  > Add
+			nome = dsJndiName (procurar na doc)
+			value = java:jboss/DS_XA
+		> ModuleOptions  > Add
+			nome = princialsQuery (procurar na doc) 
+			value = select Password from JBTravel.USER where username=? 
+		> ModuleOptions  > Add
+			nome = RolesQuery (procurar na doc) 
+			value = select null, ‘Roles’ from JBTRAVEL.USER where username=? 
+
+-	Fazer deploy da aplicação
+			
+
+
+
